@@ -15,7 +15,7 @@
 <!-- Fill in at least the following info, but add more as is useful. -->
 
 Team Name:
-Heroku Deployment: https://actionmap-infinitelooplegends-f13c56ba3bab.herokuapp.com
+Heroku Deployment: [https://actionmap-infinitelooplegends-f13c56ba3bab.herokuapp.com](https://actionmap-infinitelooplegends-f13c56ba3bab.herokuapp.com)
 Team Members:
 
 ---
