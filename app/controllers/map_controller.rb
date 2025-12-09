@@ -24,6 +24,16 @@ class MapController < ApplicationController
     handle_county_not_found && return if @county.nil?
 
     @county_details = @state.counties.index_by(&:std_fips_code)
+    
+    # Get representatives for this county by searching Geocodio API
+    county_query = "#{@county.name}, #{@state.symbol}"
+    begin
+      data = Representative.geocodio_search(county_query)
+      @representatives = Representative.civic_api_to_representative_params(data)
+    rescue ArgumentError => e
+      Rails.logger.error "Error searching for representatives: #{e.message}"
+      @representatives = []
+    end
   end
 
   private

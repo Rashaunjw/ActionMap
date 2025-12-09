@@ -1,4 +1,43 @@
 .container-fluid.bg-light
-  .row.text-center
-    .col-12
-      %h1.text-center= @representative&.name
+  .row.mt-4
+    .col-12.col-md-8.offset-md-2
+      .card.shadow-sm
+        .card-body
+          .row
+            .col-12.col-md-4.text-center.mb-3
+              - if @representative.photo_url.present?
+                %img.img-fluid.rounded{ src: @representative.photo_url, alt: "#{@representative.name} photo", style: "max-width: 200px;" }
+              - else
+                .bg-secondary.rounded.d-inline-block{ style: "width: 200px; height: 200px; line-height: 200px;" }
+                  %span.text-white No Photo
+            .col-12.col-md-8
+              %h1.card-title= @representative.name
+              %p.text-muted
+                %strong Title:
+                = @representative.title
+              - if @representative.party.present?
+                %p.text-muted
+                  %strong Party:
+                  = @representative.party.capitalize
+              - if @representative.address.present?
+                %p
+                  %strong Address:
+                  = @representative.address
+              - if @representative.phone_number.present?
+                %p
+                  %strong Phone:
+                  = link_to @representative.phone_number, "tel:#{@representative.phone_number}"
+              - if @representative.website_url.present?
+                %p
+                  %strong Website:
+                  = link_to @representative.website_url, @representative.website_url, target: '_blank', rel: 'noopener'
+              - if @representative.ocdid.present?
+                %p.text-muted.small
+                  %strong OCD ID:
+                  = @representative.ocdid
+          .row.mt-4
+            .col-12
+              = link_to representative_news_items_path(@representative.id), class: 'btn btn-primary me-2' do
+                %i.fas.fa-newspaper
+                View News Articles
+              = link_to 'Back to Search', search_representatives_path, class: 'btn btn-secondary'

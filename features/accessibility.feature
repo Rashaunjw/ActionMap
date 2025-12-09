@@ -31,12 +31,18 @@ Scenario: The Representatives Page
 
 ## CS169: Add the first page here.
 # Be sure to tag the Scenario with @a11y
-# @a11y
-# Scenario: ...
+@a11y
+Scenario: State map page is accessible
+  Given I am on the state page for "TN"
+  Then the page should be axe clean
 
 ## CS169: Add the second page here.
-# @a11y
-# Scenario: ...
+@a11y
+Scenario: Representative profile page is accessible
+  Given I am on the representatives page
+  And there is at least one representative
+  When I visit the first representative's profile page
+  Then the page should be axe clean
 
 ## CS169: Add the third page here.
 # @a11y
