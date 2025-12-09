@@ -42,3 +42,16 @@ Then /I should see (\d+) (?:states|counties)/i do |count|
   # How many counties should the map render
   # You might use this as a check that the right number of elements are rendered.
 end
+
+Given /^there is at least one representative$/ do
+  Representative.first || Representative.create!(
+    name: 'Test Representative',
+    title: 'Senator',
+    ocdid: '999999'
+  )
+end
+
+When /^I visit the first representative's profile page$/ do
+  rep = Representative.first
+  visit representative_path(rep)
+end

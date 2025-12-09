@@ -20,6 +20,9 @@ module NavigationHelpers
 
     when /^the state page for "(\w\w)"$/
       "/state/#{$1}"
+    
+    when /^the state map page for "(\w\w)"$/
+      "/state/#{$1}"
 
     # Add more mappings here.
     # Here is an example that pulls values out of the Regexp:

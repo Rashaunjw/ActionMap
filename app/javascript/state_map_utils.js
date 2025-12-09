@@ -63,9 +63,9 @@ export const setupEventHandlers = (stateMap) => {
     return `${county}, ${stateMap.state.symbol}`;
   };
   const clickCallback = (elem) => {
-    const county = elem.attr('data-county-name');
-    const query = encodeURIComponent(`${county}, ${stateMap.state.symbol}`);
-    window.location.href = `/search/${query}`;
+    const countyFipsCode = elem.attr('data-county-fips-code');
+    const stateSymbol = stateMap.state.symbol;
+    window.location.href = `/state/${stateSymbol}/county/${countyFipsCode}`;
   };
   mapUtils.handleMapMouseEvents(targets, hoverHtmlProvider, clickCallback);
 };

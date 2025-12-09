@@ -1,8 +1,10 @@
 .row
   .col-12
     %section.my-4
-      %h2.text-center
-        #{@county.name}, #{@state.symbol}
+      .d-flex.justify-content-between.align-items-center.mb-3
+        %h2.text-center.flex-grow-1
+          #{@county.name}, #{@state.symbol}
+        = link_to "← Back to #{@state.name}", state_map_path(@state.symbol), class: 'btn btn-secondary'
       .overflow-hidden.bg-light.text-center.mb-3
         .overflow-auto.py-3
           %svg.d-inline#actionmap-state-counties-view{
@@ -21,3 +23,14 @@
 }
 
 = javascript_include_tag 'county_map', 'data-turbolinks-track': 'reload'
+
+- if @representatives.present?
+  .row.mt-4
+    .col-12.col-md-10.offset-md-1
+      %h3 Representatives for #{@county.name}
+      = render 'representatives/table', representatives: @representatives
+- else
+  .row.mt-4
+    .col-12.col-md-10.offset-md-1
+      .alert.alert-info
+        No representatives found for #{@county.name}, #{@state.symbol}
