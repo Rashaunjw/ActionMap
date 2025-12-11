@@ -15,7 +15,9 @@
 <!-- Fill in at least the following info, but add more as is useful. -->
 
 Team Name: Infinite Loop Legends
+
 Heroku Deployment: [https://actionmap-infinitelooplegends-f13c56ba3bab.herokuapp.com](https://actionmap-infinitelooplegends-f13c56ba3bab.herokuapp.com)
+
 Team Members: Alpha, Buck, Rashaun
 
 ---
