@@ -1,0 +1,67 @@
+.row
+  .col-12.col-md-10.offset-md-1
+    %h1.text-center Bills
+    %hr/
+    
+    / Search Form
+    .card.mb-4
+      .card-body
+        %h5.card-title Search Bills
+        = form_tag bills_path, method: :get, class: 'form' do
+          .row
+            .col-md-4.mb-3
+              = label_tag :congress, 'Congress Number', class: 'form-label'
+              = number_field_tag :congress, @congress, class: 'form-control', min: 1, max: 118, placeholder: '118'
+            .col-md-4.mb-3
+              = label_tag :bill_type, 'Bill Type', class: 'form-label'
+              = select_tag :bill_type, options_for_select(@bill_types, @selected_type), { class: 'form-control' }
+            .col-md-4.mb-3.d-flex.align-items-end
+              = submit_tag 'Search', name: 'search', class: 'btn btn-primary me-2'
+              = link_to 'Clear', bills_path, class: 'btn btn-secondary'
+          .row
+            .col-12
+              %small.text-muted
+                Note: If searching by bill type, congress number is required. Leave both empty to see 50 most recent bills.
+
+    / Results Summary
+    - if @bills.present? || @results_shown > 0
+      .alert.alert-info
+        %strong Showing #{@results_shown} results
+        - if @total_results > @results_shown
+          (of #{@total_results} total)
+
+    / Results Table
+    - if @bills.present?
+      .table-responsive-md
+        %table.table.table-striped.table-hover#bills
+          %caption Table of Bills from Congress.gov
+          %thead.thead-dark
+            %tr
+              %th{ scope: 'col' } #
+              %th{ scope: 'col' } Title
+              %th{ scope: 'col' } Congress
+              %th{ scope: 'col' } Type
+              %th{ scope: 'col' } Chamber
+              %th{ scope: 'col' } Last Action
+              %th{ scope: 'col' } Action
+          %tbody
+            - @bills.each do |bill|
+              %tr
+                %td= format_bill_number(bill)
+                %td= truncate(bill['title'] || 'No title', length: 80)
+                %td= bill['congress'] || 'N/A'
+                %td= bill['type'] || 'N/A'
+                %td= format_chamber(bill)
+                %td= format_last_action(bill)
+                %td
+                  = form_with url: bills_path, method: :post, local: true, class: 'd-inline' do |f|
+                    = hidden_field_tag :congress, bill['congress']
+                    = hidden_field_tag :bill_type, bill['type']
+                    = hidden_field_tag :number, bill['number']
+                    = hidden_field_tag :title, bill['title']
+                    = hidden_field_tag :original_chamber, bill['originChamber'] || bill['chamber']
+                    = f.submit 'Save', class: 'btn btn-sm btn-success'
+    - elsif params[:search].present? || (params[:congress].present? || params[:bill_type].present?)
+      .jumbotron.jumbotron-fluid.text-center
+        %strong
+          No bills found matching your search criteria.

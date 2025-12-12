@@ -2,6 +2,8 @@
 
 # For details on the DSL available within this file, see http://guides.rubyonrails.org/routing.html
 Rails.application.routes.draw do
+  # Routes for Bills
+  resources :bills, only: %i[index show create]
 
   # Third Party Authentication
   get 'auth/:provider/callback', to: 'sessions#create', as: 'omniauth_callback'

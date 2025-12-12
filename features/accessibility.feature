@@ -45,9 +45,14 @@ Scenario: Representative profile page is accessible
   Then the page should be axe clean
 
 ## CS169: Add the third page here.
-# @a11y
-# Scenario: ...
+@a11y
+Scenario: Bills index page is accessible
+  Given I am on the bills page
+  Then the page should be axe clean
 
 ## CS169: Add the fourth page here.
-# @a11y
-# Scenario: ...
+@a11y
+Scenario: Bill show page is accessible
+  Given I have saved a bill
+  When I visit the bill show page
+  Then the page should be axe clean

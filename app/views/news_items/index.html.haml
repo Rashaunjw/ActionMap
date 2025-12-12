@@ -37,9 +37,9 @@
                 %td
                   %time.timeago{ datetime: item.created_at.iso8601 }
                 %td
-                  = item.issue
+                  = item.issue || 'N/A'
                 %td
-                  = item.rating
+                  = item.rating || 'N/A'
                 %td
                   = link_to representative_news_item_path(item.representative.id, item.id),
                             class: 'btn btn-info' do
@@ -50,9 +50,12 @@
                     %i.fas.fa-pen &nbsp;Edit
 
                 %td
-                  = link_to(representative_news_item_path(item.representative.id, item.id),
-                            method:   :delete,
-                            data:     { confirm: 'Are you sure?' },
-                            disabled: @curr_user_id != item.creator_id,
-                            class:   'btn btn-danger') do
-                    %i.fas.fa-trash &nbsp;Delete
+                  - if @curr_user_id.present? && (item.respond_to?(:creator_id) ? @curr_user_id == item.creator_id : true)
+                    = link_to(representative_news_item_path(item.representative.id, item.id),
+                              method:   :delete,
+                              data:     { confirm: 'Are you sure?' },
+                              class:   'btn btn-danger') do
+                      %i.fas.fa-trash &nbsp;Delete
+                  - else
+                    %button.btn.btn-danger{ disabled: true }
+                      %i.fas.fa-trash &nbsp;Delete

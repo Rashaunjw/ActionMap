@@ -24,6 +24,9 @@ module NavigationHelpers
     when /^the state map page for "(\w\w)"$/
       "/state/#{$1}"
 
+    when /^the bills page$/
+      '/bills'
+
     # Add more mappings here.
     # Here is an example that pulls values out of the Regexp:
     #

@@ -44,6 +44,7 @@ gem 'haml-rails'
 
 # A nice HTTP client library
 gem 'faraday'
+gem 'faraday_middleware'
 
 # Google API
 gem 'google-api-client', '~> 0.34'
@@ -69,6 +70,9 @@ gem 'date_validator'
 gem 'tzinfo-data', platforms: %i[windows]
 
 group :development, :test do
+  # Load environment variables from .env file
+  gem 'dotenv-rails'
+  
   # Call 'debugger' anywhere in the code to stop execution and get a debugger console
   gem 'debug'
 

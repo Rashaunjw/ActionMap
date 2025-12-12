@@ -1,0 +1,50 @@
+.container-fluid.bg-light
+  .row.mt-4
+    .col-12.col-md-8.offset-md-2
+      .card.shadow-sm
+        .card-body
+          %h1.card-title= format_bill_number(@bill)
+          %hr/
+          
+          .row.mb-3
+            .col-md-6
+              %p
+                %strong Title:
+                = @bill.title
+            .col-md-6
+              %p
+                %strong Congress:
+                = @bill.congress
+          
+          .row.mb-3
+            .col-md-6
+              %p
+                %strong Bill Type:
+                = @bill.type&.upcase || 'N/A'
+            .col-md-6
+              %p
+                %strong Chamber:
+                = @bill.original_chamber&.capitalize || 'N/A'
+          
+          .row.mb-3
+            .col-md-6
+              %p
+                %strong Bill Number:
+                = @bill.number
+            .col-md-6
+              %p
+                %strong Saved:
+                = @bill.created_at.strftime('%B %d, %Y')
+          
+          - if @bill.summary.present?
+            .row.mb-3
+              .col-12
+                %h5 Summary
+                %p.text-muted= simple_format(@bill.summary)
+          
+          .row.mt-4
+            .col-12
+              = link_to bills_path, class: 'btn btn-primary me-2' do
+                %i.fas.fa-arrow-left
+                Back to Bills
+              = link_to 'Search More Bills', bills_path, class: 'btn btn-secondary'

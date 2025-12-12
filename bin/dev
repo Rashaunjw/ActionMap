@@ -8,4 +8,12 @@ fi
 # Default to port 3000 if not specified
 export PORT="${PORT:-3000}"
 
-exec foreman start -f Procfile.dev --env /dev/null "$@"
+# Load environment variables from .env file
+# Foreman should auto-load .env, but we'll ensure it's loaded
+if [ -f .env ]; then
+  set -a
+  . .env
+  set +a
+fi
+
+exec foreman start -f Procfile.dev "$@"
