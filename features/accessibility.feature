@@ -56,3 +56,17 @@ Scenario: Bill show page is accessible
   Given I have saved a bill
   When I visit the bill show page
   Then the page should be axe clean
+
+## News API Pages
+@a11y
+Scenario: News article search page is accessible
+  Given I am logged in
+  And I am on the representative page for "Gavin Newsom"
+  When I click "Add News Article"
+  Then the page should be axe clean
+
+@a11y
+Scenario: News article results page is accessible
+  Given I am logged in
+  And I have searched for articles with issue "Immigration"
+  Then the page should be axe clean

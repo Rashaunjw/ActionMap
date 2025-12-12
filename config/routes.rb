@@ -28,17 +28,16 @@ Rails.application.routes.draw do
   delete '/my_events/:id', to: 'my_events#destroy'
 
   # Routes for Representatives
-  resources :representatives, only: [:index, :show]
-  resources :representatives do
+  resources :representatives, only: [:index, :show] do
     resources :news_items, only: %i[index show]
-    get '/representatives/:representative_id/my_news_item/new' => 'my_news_items#new',
-        :as                                                    => :new_my_news_item
-    post '/representatives/:representative_id/my_news_item/new', to: 'my_news_items#create'
-    get '/representatives/:representative_id/my_news_item/:id' => 'my_news_items#edit',
-        :as                                                    => :edit_my_news_item
-    match '/representatives/:representative_id/my_news_item/:id', to:  'my_news_items#update',
-                                                                  via: %i[put patch]
-    delete '/representatives/:representative_id/my_news_item/:id', to: 'my_news_items#destroy'
+    # News API search flow
+    get 'my_news_item/search' => 'my_news_items#search', as: :search_my_news_item
+    post 'my_news_item/search', to: 'my_news_items#search'
+    get 'my_news_item/new' => 'my_news_items#new', as: :new_my_news_item
+    post 'my_news_item/new', to: 'my_news_items#create'
+    get 'my_news_item/:id' => 'my_news_items#edit', as: :edit_my_news_item
+    match 'my_news_item/:id', to: 'my_news_items#update', via: %i[put patch]
+    delete 'my_news_item/:id', to: 'my_news_items#destroy'
   end
   get '/search/(:address)' => 'search#search', :as => 'search_representatives'
 end

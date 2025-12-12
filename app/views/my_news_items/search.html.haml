@@ -1,0 +1,75 @@
+.row
+  .col-12.col-md-10.offset-md-1
+    %h1.text-center Select a News Article
+    
+    - if flash[:error]
+      .alert.alert-danger= flash[:error]
+    
+    - if @articles.present?
+      %p.text-center
+        Found #{@articles.length} articles for issue: 
+        %strong= @issue
+      
+      = form_with model: [@representative, @news_item], url: representative_new_my_news_item_path(@representative), method: :post, local: true do |f|
+        = f.hidden_field :representative_id, value: @representative.id
+        = f.hidden_field :issue, value: @issue
+        = hidden_field_tag :articles_json, @articles.to_json
+        
+        .table-responsive
+          %table.table.table-striped.table-bordered
+            %thead.thead-light
+              %tr
+                %th{style: 'width: 50px;'} Select
+                %th Title
+                %th Description
+                %th Link
+            %tbody
+              - @articles.each_with_index do |article, index|
+                %tr
+                  %td.text-center
+                    = radio_button_tag :selected_article_index, index, index == 0, 
+                                       required: true, 
+                                       id: "article_#{index}"
+                  %td
+                    = label_tag "article_#{index}", article[:title], class: 'font-weight-bold'
+                  %td
+                    = article[:description].present? ? truncate(article[:description], length: 150) : 'No description available'
+                  %td
+                    = link_to 'View Article', article[:url], target: '_blank', rel: 'noopener noreferrer', class: 'btn btn-sm btn-outline-primary'
+        
+        .form-group.mt-4
+          %h5 Rate this article:
+          .row
+            .col-sm-12
+              .form-check.form-check-inline
+                = f.radio_button :rating, '1', class: 'form-check-input', id: 'rating_1'
+                = f.label :rating, '1', value: '1', class: 'form-check-label', for: 'rating_1'
+              .form-check.form-check-inline
+                = f.radio_button :rating, '2', class: 'form-check-input', id: 'rating_2'
+                = f.label :rating, '2', value: '2', class: 'form-check-label', for: 'rating_2'
+              .form-check.form-check-inline
+                = f.radio_button :rating, '3', class: 'form-check-input', id: 'rating_3'
+                = f.label :rating, '3', value: '3', class: 'form-check-label', for: 'rating_3'
+              .form-check.form-check-inline
+                = f.radio_button :rating, '4', class: 'form-check-input', id: 'rating_4'
+                = f.label :rating, '4', value: '4', class: 'form-check-label', for: 'rating_4'
+              .form-check.form-check-inline
+                = f.radio_button :rating, '5', class: 'form-check-input', id: 'rating_5'
+                = f.label :rating, '5', value: '5', class: 'form-check-label', for: 'rating_5'
+        
+        .actions.mt-3
+          = f.submit 'Save', class: 'btn btn-success btn-lg'
+          = link_to 'Back to Search', representative_new_my_news_item_path(@representative), class: 'btn btn-secondary ml-2'
+    - else
+      .alert.alert-warning
+        %h4 No articles found
+        %p No articles were found for the issue "#{@issue}". Please try a different issue.
+        = link_to 'Back to Search', representative_new_my_news_item_path(@representative), class: 'btn btn-primary'
+  
+  .col-12.col-md-10.offset-md-1
+    .clearfix.mt-3
+      .float-right
+        = link_to representative_news_items_path(@representative), class: 'btn btn-info' do
+          View all news articles
+          %i.fas.fa-arrow-right
+

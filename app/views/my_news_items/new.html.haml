@@ -1,14 +1,26 @@
 .row
   .col-12.col-md-6.offset-md-3.col-xl-4.offset-xl-4
-    %h1.text-center Edit news article
+    %h1.text-center Search for News Articles
 
   .col-12.col-md-6.offset-md-3.col-xl-4.offset-xl-4
-    = render 'form', news_item:            @news_item,
-                     form_url:             representative_new_my_news_item_path(@representative),
-                     form_method:          :post,
-                     representatives_list: @representatives_list,
-                     issues_list:          @issues,
-                     disabled_for_user:    @curr_user_id != @creator_user_id
+    = form_with url: representative_search_my_news_item_path(@representative), method: :post, local: true do |f|
+      .form-group.row
+        .col-sm-12
+          = label_tag 'news_item[representative_id]', 'Representative:', class: 'col-form-label'
+          = select_tag 'news_item[representative_id]', 
+                       options_for_select(@representatives_list, @representative.id),
+                       { class: 'form-control' }
+      
+      .form-group.row
+        .col-sm-12
+          = label_tag 'news_item[issue]', 'Issue:', class: 'col-form-label'
+          = select_tag 'news_item[issue]', 
+                       options_for_select(NewsItem.issues.map { |i| [i, i] }, nil),
+                       { include_blank: 'Select an issue...', class: 'form-control' }
+      
+      .actions.mt-3
+        = f.submit 'Search', class: 'btn btn-primary'
+  
   .col-12.col-md-6.offset-md-3.col-xl-4.offset-xl-4
     .clearfix.mt-3
       .float-right
