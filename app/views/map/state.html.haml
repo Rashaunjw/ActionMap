@@ -1,34 +1,22 @@
 %section.my-4
-  %h2.text-center
+  %h1.text-center
     = @state.name
-  .overflow-hidden.bg-light.text-center.mb-3
-    .overflow-auto.py-3
-      %svg.d-inline#actionmap-state-counties-view{ version: 1.1, xmlns: 'http://www.w3.org/2000/svg' }
-        %title  Map of #{@state.name}
-        /* SVG element will be filled using d3.js and a topojson file. */
-.row
-  .col-12.col-lg-8.offset-lg-2
-    #actionmap-state-counties-details
-      .card
-        .card-header#actionmap-counties-details-header
-          %h3.text-center
-            %button.btn.btn-link.collapsed{'data-bs-toggle': 'collapse',
-                                           'data-bs-target': '#actionmap-state-details-collapse',
-                                           'aria-expanded': false,
-                                           'aria-controls': '#actionmap-state-details-collapse'}
+  .row.mt-5
+    .col-12.col-lg-5
+      #actionmap-state-counties-details{ style: 'margin-left: 1.5rem;' }
+        .card
+          .card-header#actionmap-counties-details-header.py-2
+            %h5.text-center.mb-0
               Counties in #{@state.name}
-        .collapse#actionmap-state-details-collapse{'data-parent':     '#actionmap-counties-details-header',
-                                                   'aria-labelledby': '#actionmap-counties-details-header'}
-          .card-body
-            .table-responsive-md
-              %table.table.table-striped.table-hover#actionmap-state-counties-table
-                %caption Table of Counties in #{@state.name}
-                %thead.thead-dark
+          .card-body.p-2
+            .table-responsive-md{ style: 'max-height: 400px; overflow-y: auto;' }
+              %table.table.table-sm.table-striped.table-hover#actionmap-state-counties-table.mb-0
+                %thead.thead-dark.sticky-top
                   %tr
-                    %th{ scope: 'row' } #
-                    %th{ scope: 'row' } Name
-                    %th{ scope: 'row' } FIPS Code
-                    %th{ scope: 'row' } View
+                    %th{ scope: 'col', style: 'width: 40px;' } #
+                    %th{ scope: 'col' } Name
+                    %th{ scope: 'col' } FIPS
+                    %th{ scope: 'col', style: 'width: 70px;' } View
                 %tbody
                   - @state.counties.each_with_index do |county, index|
                     %tr
@@ -38,7 +26,13 @@
                       %td
                         = link_to 'View', county_path(state_symbol:  @state.symbol,
                                                       std_fips_code: county.std_fips_code),
-                                  class: 'btn btn-primary'
+                                  class: 'btn btn-sm btn-primary'
+    .col-12.col-lg-7
+      .overflow-hidden.bg-light.text-center.mb-3{ style: 'margin-right: 1.5rem;' }
+        .overflow-auto.py-3
+          %svg.d-inline#actionmap-state-counties-view{ version: 1.1, xmlns: 'http://www.w3.org/2000/svg' }
+            %title  Map of #{@state.name}
+            /* SVG element will be filled using d3.js and a topojson file. */
 #actionmap-info-box
 #actionmap-info-container{'data-counties': @county_details.to_json, 'data-state': @state.to_json,
                           'data-state-topojson-file': asset_path("states/#{@state[:symbol].downcase}.topo.json")}

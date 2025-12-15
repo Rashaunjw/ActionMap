@@ -45,4 +45,22 @@ RSpec.describe State do
     described_class.destroy_all
     expect(County.all.length).to eq 0
   end
+
+  describe 'associations' do
+    it 'has many counties' do
+      expect(@sweet_home.counties).to respond_to(:each)
+    end
+  end
+
+  describe '#std_fips_code' do
+    it 'pads single digit codes' do
+      state = create(:state, fips_code: 5)
+      expect(state.std_fips_code).to eq('05')
+    end
+
+    it 'handles double digit codes' do
+      state = create(:state, fips_code: 47)
+      expect(state.std_fips_code).to eq('47')
+    end
+  end
 end

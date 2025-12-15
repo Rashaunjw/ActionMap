@@ -1,6 +1,5 @@
 .table-responsive-md.pt-5
   %table.table.table-striped.table-hover#events
-    %caption Table of Representatives
     %thead.thead-dark
       %tr
         %th{ scope: 'col' } Name
@@ -10,7 +9,6 @@
       - representatives.each do |rep|
         %tr
           %th{ scope: 'row' }
-            = rep.name
             -# BEGIN SOLUTION CS169
             = link_to(rep.name, representative_path(rep.id))
             -# END SOLUTION CS169

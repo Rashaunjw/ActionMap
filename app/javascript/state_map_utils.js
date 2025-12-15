@@ -14,8 +14,8 @@ export const StateMap = () => {
   map.state.std_fips_code = mapUtils.zeroPad(map.state.fips_code, 2);
   map.objectKeys = `cb_2019_${map.state.std_fips_code}_cousub_500k`;
   map.topojsonUrl = `${window.location.origin}${map.infoContainer.attr('data-state-topojson-file')}`;
-  map.width = 960;
-  map.height = 650;
+  map.width = 720;
+  map.height = 480;
 
   map.svgElement = d3.select('#actionmap-state-counties-view')
     .attr('width', map.width)
