@@ -13,11 +13,11 @@
                 Developer Login
 
           - if login_enabled?('google')
-            = link_to auth_provider_path('google'), method: :get, class: 'btn btn-lg bg-danger text-white', data: { turbo: false } do
+            = button_to auth_provider_path('google'), method: :post, class: 'btn btn-lg bg-danger text-white w-100', data: { turbo: false } do
               %i.fab.fa-google.mr-2
               Google Login
 
           - if login_enabled?('github')
-            = link_to auth_provider_path('github'), method: :get, class: 'btn btn-lg bg-dark text-white', data: { turbo: false } do
+            = button_to auth_provider_path('github'), method: :post, class: 'btn btn-lg bg-dark text-white w-100', data: { turbo: false } do
               %i.fab.fa-github.mr-2
               GitHub Login
